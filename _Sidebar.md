@@ -8,8 +8,8 @@ English Guide
 ---
 
 Japanese Guide
-* [Home.ja](Home.ja.md)  
-* [Quick Start.ja](Quick-Start.ja.md)  
-* [How to use.ja](How-to-use.ja.md)  
-* [Samples.ja](Samples.ja.md)  
-* [FAQ.ja](FAQ.ja.md)
+* [Home.ja](Home.ja)  
+* [Quick Start.ja](Quick-Start.ja)  
+* [How to use.ja](How-to-use.ja)  
+* [Samples.ja](Samples.ja)  
+* [FAQ.ja](FAQ.ja)
