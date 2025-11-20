@@ -1,9 +1,9 @@
 English Guide
-* [Home](Home.md)  
-* [Quick Start](Quick-Start.md)  
-* [How to use](How-to-use.md)  
-* [Samples](Samples.md)  
-* [FAQ](FAQ.md)  
+* [Home](Home)  
+* [Quick Start](Quick-Start)  
+* [How to use](How-to-use)  
+* [Samples](Samples)  
+* [FAQ](FAQ)  
 
 ---
 
