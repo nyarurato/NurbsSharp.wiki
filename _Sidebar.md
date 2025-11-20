@@ -2,9 +2,11 @@
 [Quick Start](Quick-Start.md)  
 [How to use](How-to-use.md)  
 [Samples](Samples.md)  
-[FAQ](FAQ.md)
+[FAQ](FAQ.md)  
+
 ---
-Japanese
+
+Japanese  
 [Home.ja](Home.ja.md)  
 [Quick Start.ja](Quick-Start.ja.md)  
 [How to use.ja](How-to-use.ja.md)  
