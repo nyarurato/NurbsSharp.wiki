@@ -18,7 +18,8 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
 | Surface_Evaluate_p4       |  2,655.14 ns |  52.358 ns |  87.478 ns | 2.1706 | 0.0153 |   36320 B |
 | InterpolationCurve_p3_Run |  4,121.16 ns |  75.133 ns |  70.280 ns | 0.4501 |      - |    7640 B |
 | InterpolationSurf_p3_Run  | 33,914.89 ns | 668.833 ns | 656.883 ns | 9.7046 | 0.4883 |  162632 B |
-p means degree of NURBS.
+
+* p means degree of NURBS.
 
 <details>
 <summary>Benchmark Code</summary>
