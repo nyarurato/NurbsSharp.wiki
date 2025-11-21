@@ -13,11 +13,12 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
 | Curve_Evaluate_p2         |    171.06 ns |   2.578 ns |   2.412 ns | 0.1185 | 0.0002 |    1984 B |
 | Curve_Evaluate_p3         |    210.36 ns |   4.222 ns |   3.950 ns | 0.1674 | 0.0002 |    2800 B |
 | Curve_Evaluate_p4         |    276.96 ns |   4.762 ns |   4.454 ns | 0.2313 | 0.0005 |    3872 B |
-| Surface_Evaluate_2x2      |  1,237.94 ns |  24.254 ns |  38.469 ns | 1.0548 | 0.0057 |   17664 B |
-| Surface_Evaluate_3x3      |  1,776.50 ns |  35.559 ns |  49.849 ns | 1.5335 | 0.0114 |   25672 B |
-| Surface_Evaluate_4x4      |  2,655.14 ns |  52.358 ns |  87.478 ns | 2.1706 | 0.0153 |   36320 B |
+| Surface_Evaluate_p2       |  1,237.94 ns |  24.254 ns |  38.469 ns | 1.0548 | 0.0057 |   17664 B |
+| Surface_Evaluate_p3       |  1,776.50 ns |  35.559 ns |  49.849 ns | 1.5335 | 0.0114 |   25672 B |
+| Surface_Evaluate_p4       |  2,655.14 ns |  52.358 ns |  87.478 ns | 2.1706 | 0.0153 |   36320 B |
 | InterpolationCurve_p3_Run |  4,121.16 ns |  75.133 ns |  70.280 ns | 0.4501 |      - |    7640 B |
-| InterpolationSurf_3x3_Run | 33,914.89 ns | 668.833 ns | 656.883 ns | 9.7046 | 0.4883 |  162632 B |
+| InterpolationSurf_p3_Run  | 33,914.89 ns | 668.833 ns | 656.883 ns | 9.7046 | 0.4883 |  162632 B |
+p means degree of NURBS.
 
 <details>
 <summary>Benchmark Code</summary>
@@ -107,21 +108,21 @@ namespace Benchmarks
         }
 
         [Benchmark]
-        public Vector3Double Surface_Evaluate_2x2()
+        public Vector3Double Surface_Evaluate_p2()
         {
             //degree 2 x 2
             return _surface2x2.GetPos(0.5, 0.5);
         }
 
         [Benchmark]
-        public Vector3Double Surface_Evaluate_3x3()
+        public Vector3Double Surface_Evaluate_p3()
         {
             //degree 3 x 3 
             return _surface3x3.GetPos(0.5, 0.5);
         }
 
         [Benchmark]
-        public Vector3Double Surface_Evaluate_4x4()
+        public Vector3Double Surface_Evaluate_p4()
         {
             //degree 4 x 4
             return _surface4x4.GetPos(0.5, 0.5);
@@ -135,7 +136,7 @@ namespace Benchmarks
         }
 
         [Benchmark]
-        public NurbsSurface InterpolationSurf_3x3_Run()
+        public NurbsSurface InterpolationSurf_p3_Run()
         {
             //degree 3 x 3, point 10 x10
             return GlobalInterpolator.InterpolateSurf(gridPoints, 3, 3);;
