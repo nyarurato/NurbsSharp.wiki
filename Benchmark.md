@@ -5,6 +5,20 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
   [Host]     : .NET 8.0.22 (8.0.22, 8.0.2225.52707), X64 RyuJIT x86-64-v4
   DefaultJob : .NET 8.0.22 (8.0.22, 8.0.2225.52707), X64 RyuJIT x86-64-v4
 ```
+## 0.1.1
+| Method                    | Mean         | Error      | StdDev     | Gen0    | Gen1   | Allocated |
+|-------------------------- |-------------:|-----------:|-----------:|--------:|-------:|----------:|
+| BasisFunction_Run         |     33.08 ns |   0.678 ns |   0.808 ns |       - |      - |         - |
+| Curve_Evaluate_p2         |     59.43 ns |   0.644 ns |   0.602 ns |  0.0564 |      - |     944 B |
+| Curve_Evaluate_p3         |     69.22 ns |   0.435 ns |   0.406 ns |  0.0736 | 0.0001 |    1232 B |
+| Curve_Evaluate_p4         |     84.39 ns |   0.831 ns |   0.777 ns |  0.0947 | 0.0002 |    1584 B |
+| Surface_Evaluate_p2       |    327.55 ns |   4.286 ns |   4.009 ns |  0.3047 | 0.0005 |    5104 B |
+| Surface_Evaluate_p3       |    397.02 ns |   5.203 ns |   4.867 ns |  0.3262 |      - |    5456 B |
+| Surface_Evaluate_p4       |    504.54 ns |   6.136 ns |   5.740 ns |  0.3471 |      - |    5808 B |
+| InterpolationCurve_p3_Run |  3,971.35 ns |  55.287 ns |  51.716 ns |  0.4272 |      - |    7240 B |
+| InterpolationSurf_p3_Run  | 30,488.22 ns | 249.868 ns | 233.727 ns | 10.6506 | 0.2747 |  178632 B |
+
+
 
 ## 0.1.0
 | Method                    | Mean         | Error      | StdDev     | Gen0   | Gen1   | Allocated |
