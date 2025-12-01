@@ -5,6 +5,24 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
   [Host]     : .NET 8.0.22 (8.0.22, 8.0.2225.52707), X64 RyuJIT x86-64-v4
   DefaultJob : .NET 8.0.22 (8.0.22, 8.0.2225.52707), X64 RyuJIT x86-64-v4
 ```
+## 0.2.0
+| Method                       | Mean              | Error            | StdDev           | Gen0       | Gen1     | Allocated    |
+|----------------------------- |------------------:|-----------------:|-----------------:|-----------:|---------:|-------------:|
+| BasisFunction_Run            |          34.05 ns |         0.556 ns |         0.520 ns |          - |        - |            - |
+| Curve_Evaluate_p2            |          60.88 ns |         0.747 ns |         0.662 ns |     0.0564 |        - |        944 B |
+| Curve_Evaluate_p3            |          70.25 ns |         0.534 ns |         0.473 ns |     0.0736 |   0.0001 |       1232 B |
+| Curve_Evaluate_p4            |          86.28 ns |         0.653 ns |         0.611 ns |     0.0947 |   0.0002 |       1584 B |
+| Surface_Evaluate_p2          |         338.28 ns |         4.726 ns |         4.421 ns |     0.3047 |   0.0005 |       5104 B |
+| Surface_Evaluate_p3          |         411.44 ns |         3.968 ns |         3.711 ns |     0.3262 |        - |       5456 B |
+| Surface_Evaluate_p4          |         510.59 ns |         5.937 ns |         5.553 ns |     0.3471 |        - |       5808 B |
+| InterpolationCurve_p3_Run    |       3,963.98 ns |        22.936 ns |        21.454 ns |     0.4349 |        - |       7296 B |
+| InterpolationSurf_p3_Run     |      30,772.67 ns |       243.316 ns |       227.598 ns |    10.6812 |   0.2747 |     178688 B |
+| CurveCurveIntersection_Run   |     897,219.54 ns |     7,174.758 ns |     6,711.273 ns |   769.5313 |   1.9531 |   12882944 B |
+| CurveSurfaceIntersection_Run | 185,029,357.78 ns | 1,757,545.519 ns | 1,644,009.170 ns | 60333.3333 | 333.3333 | 1014374264 B |
+| Curve_GetTangent_p3          |         753.00 ns |         2.888 ns |         2.560 ns |          - |        - |            - |
+| CurveTessellate_p3_50        |       4,815.65 ns |       218.016 ns |       635.962 ns |     3.8681 |   0.0305 |      64728 B |
+| SurfaceTessellate_p3_50x50   |   1,056,343.42 ns |     8,434.802 ns |     7,477.232 ns |   822.2656 | 273.4375 |   13757760 B |
+
 ## 0.1.1
 | Method                    | Mean         | Error      | StdDev     | Gen0    | Gen1   | Allocated |
 |-------------------------- |-------------:|-----------:|-----------:|--------:|-------:|----------:|
@@ -35,6 +53,8 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
 
 * p means degree of NURBS.
 
+---
+
 <details>
 <summary>Benchmark Code</summary>
 
@@ -47,6 +67,8 @@ using System.Collections.Generic;
 using NurbsSharp.Core;
 using System.Security.Cryptography;
 using BenchmarkDotNet.Running;
+using NurbsSharp.Intersection;
+using NurbsSharp.Tesselation;
 
 namespace Benchmarks
 {
@@ -62,6 +84,8 @@ namespace Benchmarks
         private NurbsSurface _surface2x2;//degree 2x2
         private NurbsSurface _surface3x3;//degree 3x3
         private NurbsSurface _surface4x4;//degree 4x4
+        private NurbsCurve _intersectCurveA;
+        private NurbsCurve _intersectCurveB;
 
         [GlobalSetup]
         public void Setup()
@@ -95,6 +119,21 @@ namespace Benchmarks
             _surface2x2 = GlobalInterpolator.InterpolateSurf(gridPoints, 2, 2);
             _surface3x3 = GlobalInterpolator.InterpolateSurf(gridPoints, 3, 3);
             _surface4x4 = GlobalInterpolator.InterpolateSurf(gridPoints, 4, 4);
+
+            // Setup for Curve-Curve Intersection
+            var pointsA = new List<Vector3Double>();
+            for (int i = 0; i < 10; i++)
+            {
+                pointsA.Add(new Vector3Double(i, Math.Sin(i), 0));
+            }
+            _intersectCurveA = GlobalInterpolator.InterpolateCurve(pointsA.ToArray(), 3);
+
+            var pointsB = new List<Vector3Double>();
+            for (int i = 0; i < 10; i++)
+            {
+                pointsB.Add(new Vector3Double(i, Math.Cos(i), 0));
+            }
+            _intersectCurveB = GlobalInterpolator.InterpolateCurve(pointsB.ToArray(), 3);
         }
 
         [Benchmark]
@@ -157,9 +196,38 @@ namespace Benchmarks
             return GlobalInterpolator.InterpolateSurf(gridPoints, 3, 3);;
         }
 
+        [Benchmark]
+        public List<CurveCurveIntersection> CurveCurveIntersection_Run()
+        {
+            return CurveCurveIntersector.Intersect(_intersectCurveA, _intersectCurveB);
+        }
 
+        [Benchmark]
+        public List<CurveSurfaceIntersection> CurveSurfaceIntersection_Run()
+        {
+            return CurveSurfaceIntersector.Intersect(_curve_p3, _surface3x3);
+        }
+
+        [Benchmark]
+        public Vector3Double Curve_GetTangent_p3()
+        {
+            return _curve_p3.GetTangent(0.5);
+        }
+
+        [Benchmark]
+        public List<Vector3Double> CurveTessellate_p3_50()
+        {
+            return CurveTessellator.Tessellate(_curve_p3, 50);
+        }
+
+        [Benchmark]
+        public Mesh SurfaceTessellate_p3_50x50()
+        {
+            return SurfaceTessellator.Tessellate(_surface3x3, 50, 50);
+        }
     }
 }
+
 
 ```
 </details>
