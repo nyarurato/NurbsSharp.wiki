@@ -8,23 +8,24 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
 ## 0.3.0
 | Method                         | Mean                | Error             | StdDev            | Gen0         | Gen1       | Gen2      | Allocated     |
 |------------------------------- |--------------------:|------------------:|------------------:|-------------:|-----------:|----------:|--------------:|
-| BasisFunction_Run              |            32.54 ns |          0.552 ns |          0.516 ns |            - |          - |         - |             - |
-| Curve_Evaluate_p2              |            59.91 ns |          0.597 ns |          0.558 ns |       0.0564 |          - |         - |         944 B |
-| Curve_Evaluate_p3              |            70.73 ns |          0.704 ns |          0.659 ns |       0.0736 |     0.0001 |         - |        1232 B |
-| Curve_Evaluate_p4              |            85.89 ns |          0.875 ns |          0.819 ns |       0.0947 |     0.0002 |         - |        1584 B |
-| Surface_Evaluate_p2            |           327.74 ns |          4.884 ns |          4.569 ns |       0.3047 |     0.0005 |         - |        5104 B |
-| Surface_Evaluate_p3            |           405.02 ns |          3.785 ns |          3.540 ns |       0.3262 |          - |         - |        5456 B |
-| Surface_Evaluate_p4            |           500.73 ns |          3.772 ns |          3.150 ns |       0.3471 |          - |         - |        5808 B |
-| InterpolationCurve_p3_Run      |         3,844.03 ns |         18.067 ns |         16.900 ns |       0.4349 |          - |         - |        7296 B |
-| InterpolationSurf_p3_Run       |        30,415.12 ns |        218.396 ns |        204.288 ns |      10.6812 |     0.2747 |         - |      178688 B |
-| CurveCurveIntersection_Run     |       379,085.20 ns |      1,839.821 ns |      1,630.954 ns |     146.4844 |     1.4648 |         - |     2458280 B |
-| CurveSurfaceIntersection_Run   |   164,149,801.67 ns |  1,382,018.391 ns |  1,292,740.861 ns |   60500.0000 |   250.0000 |         - |  1014374264 B |
-| Curve_GetTangent_p3            |           745.43 ns |          3.385 ns |          3.166 ns |            - |          - |         - |             - |
-| CurveTessellate_p3_50          |         3,852.02 ns |         54.978 ns |         51.426 ns |       3.8681 |     0.0305 |         - |       64728 B |
-| SurfaceTessellate_p3_50x50     |     1,032,959.82 ns |     13,276.060 ns |     11,086.111 ns |     822.2656 |   273.4375 |         - |    13757760 B |
-| SurfacePlaneFastIntersection   |       747,629.91 ns |     13,171.557 ns |     12,320.682 ns |     550.7813 |     5.8594 |         - |     9225432 B |
-| SurfacePlaneRobustIntersection |     1,727,338.02 ns |     27,280.796 ns |     21,299.051 ns |     630.8594 |    29.2969 |         - |    10568232 B |
-| SurfaceSurfaceIntersection     | 2,840,867,533.33 ns | 26,382,283.180 ns | 24,678,004.067 ns | 1440000.0000 | 17000.0000 | 2000.0000 | 24102913136 B |
+| BasisFunction_Run              |            33.94 ns |          0.618 ns |          0.516 ns |            - |          - |         - |             - |
+| Curve_Evaluate_p2              |            60.56 ns |          0.725 ns |          0.605 ns |       0.0564 |          - |         - |         944 B |
+| Curve_Evaluate_p3              |            71.28 ns |          0.801 ns |          0.710 ns |       0.0736 |     0.0001 |         - |        1232 B |
+| Curve_Evaluate_p4              |            87.85 ns |          1.074 ns |          0.952 ns |       0.0947 |     0.0002 |         - |        1584 B |
+| Surface_Evaluate_p2            |           338.21 ns |          3.582 ns |          3.175 ns |       0.3047 |     0.0005 |         - |        5104 B |
+| Surface_Evaluate_p3            |           426.07 ns |          3.995 ns |          3.541 ns |       0.3262 |          - |         - |        5456 B |
+| Surface_Evaluate_p4            |           516.36 ns |          7.246 ns |          6.778 ns |       0.3471 |          - |         - |        5808 B |
+| Curve_GetTangent_p3            |           758.41 ns |          2.421 ns |          2.146 ns |            - |          - |         - |             - |
+| InterpolationCurve_p3          |         4,019.24 ns |         22.591 ns |         18.864 ns |       0.4349 |          - |         - |        7296 B |
+| InterpolationSurf_p3           |        30,936.29 ns |        611.700 ns |        654.512 ns |      10.6812 |     0.2441 |         - |      178688 B |
+| CurveCurveIntersection         |       391,209.27 ns |      3,295.250 ns |      2,572.714 ns |     146.4844 |     1.4648 |         - |     2458280 B |
+| CurveSurfaceIntersection       |   163,893,370.00 ns |  1,460,652.306 ns |  1,366,295.074 ns |   60500.0000 |   250.0000 |         - |  1014374264 B |
+| CurveSurfaceIntersectionBVH    |     6,846,849.37 ns |    136,507.217 ns |    284,941.416 ns |    8500.0000 |   234.3750 |   15.6250 |   139760697 B |
+| CurveTessellate_p3_50          |         4,084.06 ns |         43.239 ns |         40.446 ns |       3.8681 |     0.0305 |         - |       64728 B |
+| SurfaceTessellate_p3_50x50     |     1,122,169.37 ns |     12,761.843 ns |     11,937.436 ns |     822.2656 |   273.4375 |         - |    13757760 B |
+| SurfacePlaneFastIntersection   |       752,987.67 ns |      5,708.487 ns |      5,339.723 ns |     550.7813 |     5.8594 |         - |     9225432 B |
+| SurfacePlaneRobustIntersection |     1,734,097.12 ns |      8,197.025 ns |      7,667.502 ns |     630.8594 |    29.2969 |         - |    10568232 B |
+| SurfaceSurfaceIntersection     | 2,784,928,426.67 ns | 20,685,975.134 ns | 19,349,673.983 ns | 1440000.0000 | 17000.0000 | 2000.0000 | 24102913136 B |
 
 
 ## 0.2.0
@@ -37,11 +38,11 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
 | Surface_Evaluate_p2          |         338.28 ns |         4.726 ns |         4.421 ns |     0.3047 |   0.0005 |       5104 B |
 | Surface_Evaluate_p3          |         411.44 ns |         3.968 ns |         3.711 ns |     0.3262 |        - |       5456 B |
 | Surface_Evaluate_p4          |         510.59 ns |         5.937 ns |         5.553 ns |     0.3471 |        - |       5808 B |
-| InterpolationCurve_p3_Run    |       3,963.98 ns |        22.936 ns |        21.454 ns |     0.4349 |        - |       7296 B |
-| InterpolationSurf_p3_Run     |      30,772.67 ns |       243.316 ns |       227.598 ns |    10.6812 |   0.2747 |     178688 B |
-| CurveCurveIntersection_Run   |     897,219.54 ns |     7,174.758 ns |     6,711.273 ns |   769.5313 |   1.9531 |   12882944 B |
-| CurveSurfaceIntersection_Run | 185,029,357.78 ns | 1,757,545.519 ns | 1,644,009.170 ns | 60333.3333 | 333.3333 | 1014374264 B |
 | Curve_GetTangent_p3          |         753.00 ns |         2.888 ns |         2.560 ns |          - |        - |            - |
+| InterpolationCurve_p3        |       3,963.98 ns |        22.936 ns |        21.454 ns |     0.4349 |        - |       7296 B |
+| InterpolationSurf_p3         |      30,772.67 ns |       243.316 ns |       227.598 ns |    10.6812 |   0.2747 |     178688 B |
+| CurveCurveIntersection       |     897,219.54 ns |     7,174.758 ns |     6,711.273 ns |   769.5313 |   1.9531 |   12882944 B |
+| CurveSurfaceIntersection     | 185,029,357.78 ns | 1,757,545.519 ns | 1,644,009.170 ns | 60333.3333 | 333.3333 | 1014374264 B |
 | CurveTessellate_p3_50        |       4,815.65 ns |       218.016 ns |       635.962 ns |     3.8681 |   0.0305 |      64728 B |
 | SurfaceTessellate_p3_50x50   |   1,056,343.42 ns |     8,434.802 ns |     7,477.232 ns |   822.2656 | 273.4375 |   13757760 B |
 
