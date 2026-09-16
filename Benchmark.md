@@ -5,6 +5,30 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
   [Host]     : .NET 8.0.22 (8.0.22, 8.0.2225.52707), X64 RyuJIT x86-64-v4
   DefaultJob : .NET 8.0.22 (8.0.22, 8.0.2225.52707), X64 RyuJIT x86-64-v4
 ```
+
+## 0.4.0
+
+| Method | Mean | Error | StdDev | Gen0 | Gen1 | Gen2 | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BasisFunction_Run | 28.77 ns | 0.158 ns | 0.148 ns | - | - | - | - |
+| Curve_Evaluate_p2 | 58.65 ns | 0.634 ns | 0.562 ns | 0.0564 | - | - | 944 B |
+| Curve_Evaluate_p3 | 69.23 ns | 0.923 ns | 0.863 ns | 0.0736 | 0.0001 | - | 1,232 B |
+| Curve_Evaluate_p4 | 85.56 ns | 0.930 ns | 0.870 ns | 0.0947 | 0.0002 | - | 1,584 B |
+| Surface_Evaluate_p2 | 325.90 ns | 3.512 ns | 3.285 ns | 0.3047 | 0.0005 | - | 5,104 B |
+| Surface_Evaluate_p3 | 395.02 ns | 3.611 ns | 3.378 ns | 0.3262 | - | - | 5,456 B |
+| Surface_Evaluate_p4 | 493.24 ns | 5.449 ns | 5.097 ns | 0.3471 | - | - | 5,808 B |
+| Curve_GetTangent_p3 | 693.02 ns | 4.976 ns | 4.654 ns | - | - | - | - |
+| InterpolationCurve_p3 | 3.936 us | 0.024 us | 0.023 us | 0.4349 | - | - | 7,296 B |
+| InterpolationSurf_p3 | 30.200 us | 0.320 us | 0.300 us | 10.6812 | 0.2747 | - | 178,688 B |
+| CurveCurveIntersection | 364.763 us | 3.137 us | 2.934 us | 146.4844 | 1.4648 | - | 2,458,280 B |
+| CurveSurfaceIntersection | 6.389 ms | 0.025 ms | 0.022 ms | 8,859.3750 | 250.0000 | 15.6250 | 145,684,875 B |
+| CurveTessellate_p3_50 | 3.892 us | 0.046 us | 0.043 us | 3.8681 | 0.0305 | - | 64,728 B |
+| SurfaceTessellate_p3_50x50 | 1.039 ms | 0.015 ms | 0.013 ms | 822.2656 | 273.4375 | - | 13,757,832 B |
+| SurfacePlaneFastIntersection | 737.887 us | 10.101 us | 9.449 us | 550.7813 | 5.8594 | - | 9,225,432 B |
+| SurfacePlaneRobustIntersection | 1.678 ms | 0.018 ms | 0.017 ms | 632.8125 | 19.5313 | - | 10,612,872 B |
+| SurfaceSurfaceIntersection | 1.326 s | 0.026 s | 0.035 s | 2,090,000.0000 | 7,000.0000 | 1,000.0000 | 34,181,673,928 B |
+
+
 ## 0.3.0
 | Method                         | Mean                | Error             | StdDev            | Gen0         | Gen1       | Gen2      | Allocated     |
 |------------------------------- |--------------------:|------------------:|------------------:|-------------:|-----------:|----------:|--------------:|
