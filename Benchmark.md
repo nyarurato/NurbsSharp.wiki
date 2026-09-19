@@ -7,26 +7,26 @@ AMD Ryzen 5 9600X 3.90GHz, 1 CPU, 12 logical and 6 physical cores
 ```
 
 ## 0.5.0
+| Method                         | Mean              | Error             | StdDev            | Gen0      | Gen1    | Allocated  |
+|------------------------------- |------------------:|------------------:|------------------:|----------:|--------:|-----------:|
+| BasisFunction_Run              |          28.70 ns |          0.238 ns |          0.211 ns |         - |       - |          - |
+| Curve_Evaluate_p2              |          24.17 ns |          0.173 ns |          0.162 ns |         - |       - |          - |
+| Curve_Evaluate_p3              |          28.84 ns |          0.153 ns |          0.143 ns |         - |       - |          - |
+| Curve_Evaluate_p4              |          41.07 ns |          0.233 ns |          0.218 ns |         - |       - |          - |
+| Surface_Evaluate_p2            |          84.01 ns |          0.872 ns |          0.816 ns |         - |       - |          - |
+| Surface_Evaluate_p3            |         159.70 ns |          0.842 ns |          0.788 ns |         - |       - |          - |
+| Surface_Evaluate_p4            |         291.38 ns |          1.556 ns |          1.456 ns |         - |       - |          - |
+| Curve_GetTangent_p3            |         688.00 ns |          2.038 ns |          1.907 ns |         - |       - |          - |
+| InterpolationCurve_p3          |       3,918.53 ns |         15.385 ns |         14.391 ns |    0.4349 |       - |     7296 B |
+| InterpolationSurf_p3           |      25,815.04 ns |        163.415 ns |        144.863 ns |    6.5002 |  0.2747 |   108976 B |
+| CurveCurveIntersection         |     287,902.70 ns |      1,020.322 ns |        904.489 ns |   25.3906 |       - |   426712 B |
+| CurveSurfaceIntersection       |   3,890,813.98 ns |     10,267.574 ns |      9,604.295 ns |  167.9688 | 11.7188 |  2843964 B |
+| CurveTessellate_p3_50          |       1,808.89 ns |          3.446 ns |          2.878 ns |    0.1869 |       - |     3128 B |
+| SurfaceTessellate_p3_50x50     |     431,444.63 ns |      1,551.126 ns |      1,450.924 ns |    6.8359 |  1.4648 |   117832 B |
+| SurfacePlaneFastIntersection   |     416,640.52 ns |      1,318.868 ns |      1,169.142 ns |   13.6719 |  0.9766 |   234008 B |
+| SurfacePlaneRobustIntersection |   1,177,429.90 ns |      6,904.706 ns |      5,765.742 ns |   23.4375 |  7.8125 |   400088 B |
+| SurfaceSurfaceIntersection     | 555,334,733.33 ns | 11,019,467.159 ns | 18,411,055.618 ns | 1000.0000 |       - | 17886696 B |
 
-| Method | Mean | Error | StdDev | Gen0 | Gen1 | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| BasisFunction_Run | 29.57 ns | 0.481 ns | 0.450 ns | - | - | - |
-| Curve_Evaluate_p2 | 25.75 ns | 0.389 ns | 0.363 ns | - | - | - |
-| Curve_Evaluate_p3 | 29.89 ns | 0.518 ns | 0.484 ns | - | - | - |
-| Curve_Evaluate_p4 | 41.72 ns | 0.415 ns | 0.389 ns | - | - | - |
-| Surface_Evaluate_p2 | 86.38 ns | 1.093 ns | 1.022 ns | - | - | - |
-| Surface_Evaluate_p3 | 163.17 ns | 1.929 ns | 1.804 ns | - | - | - |
-| Surface_Evaluate_p4 | 302.31 ns | 4.378 ns | 4.096 ns | - | - | - |
-| Curve_GetTangent_p3 | 718.37 ns | 11.231 ns | 10.506 ns | - | - | - |
-| InterpolationCurve_p3 | 4.108 us | 0.081 us | 0.071 us | 0.4349 | - | 7,296 B |
-| InterpolationSurf_p3 | 27.303 us | 0.309 us | 0.289 us | 6.5002 | 0.2747 | 108,976 B |
-| CurveCurveIntersection | 299.627 us | 5.468 us | 5.115 us | 25.3906 | - | 426,712 B |
-| CurveSurfaceIntersection | 4.072 ms | 0.059 ms | 0.055 ms | 164.0625 | 7.8125 | 2,843,986 B |
-| CurveTessellate_p3_50 | 1.936 us | 0.027 us | 0.025 us | 0.1869 | - | 3,128 B |
-| SurfaceTessellate_p3_50x50 | 445.599 us | 2.650 us | 2.479 us | 6.8359 | 1.4648 | 117,832 B |
-| SurfacePlaneFastIntersection | 436.280 us | 4.597 us | 4.300 us | 13.6719 | 0.9766 | 234,008 B |
-| SurfacePlaneRobustIntersection | 1.258 ms | 0.016 ms | 0.015 ms | 23.4375 | 7.8125 | 400,088 B |
-| SurfaceSurfaceIntersection | 565.004 ms | 11.233 ms | 14.606 ms | 1000.0000 | - | 17,888,224 B |
 
 ## 0.4.0
 
